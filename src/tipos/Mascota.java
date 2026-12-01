@@ -16,20 +16,20 @@ public class Mascota {
 	public Mascota(String id, String nombre, Tipos tipo, Double peso, LocalDate fechaEntrada, LocalDate fechaAdopcion) {
 	
 		if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("El id no puede estar vacío");
+            throw new IllegalArgumentException("El id no puede estar vacio");
         }
         if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre no puede estar vacío");
+            throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
         if (tipo == null) {
-            throw new IllegalArgumentException("El tipo no puede ser null");
+            throw new IllegalArgumentException("El tipo no puede estar vacio");
         }
         
         if (peso == null || peso <= 0) {
         		throw new IllegalArgumentException("El peso no puede estar vacio o ser menor o igual a 0");
 		}
         
-        if (fechaEntrada == null || fechaEntrada.isAfter(LocalDate.now())) {
+        if (fechaEntrada == null) {
         	throw new IllegalArgumentException("La Fecha de entrada no puede estar vacia");
 		}
 		
