@@ -4,8 +4,8 @@ import java.time.LocalDate;
 
 public class Mascota {
 
-	private final String id; // El Id con final no se puede cambiar, se asigna en el constructor y va sin
-								// setter
+	private final String id; // El Id con final no se puede cambiar, se asigna en el constructor y va sin setter
+							
 	private String nombre;
 	private Tipos tipo; // Clase enum
 	private Double peso; // Dato numerico para hacer las operaciones
