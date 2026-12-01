@@ -1,33 +1,44 @@
 package tipos;
+
 import java.time.LocalDate;
 
 public class Mascota {
-	private final String id;
-    private final Refugio refugio;
-	private String nombre;
-	private Tipos tipo;
-	private final String especie;
-	private final String raza;
-	private final LocalDate fechaNacimiento;
-	private Boolean disponibleAdopcion;
-	private LocalDate fechaAdopcion;
-	private LocalDate fechaEntrada;
-	private Boolean estaEsterelizado;
 	
-	public Mascota(String id, Refugio refugio, String nombre, Tipos tipo, String especie, String raza,
-			LocalDate fechaNacimiento, Boolean disponibleAdopcion, LocalDate fechaAdopcion, LocalDate fechaEntrada,
-			Boolean estaEsterelizado) {
+	private final String id; // El Id con final no se puede cambiar, se asigna en el constructor y va sin setter
+	private String nombre;
+	private Tipos tipo; //Clase enum
+	private Double peso; // Dato numerico para hacer las operaciones
+	private final LocalDate fechaEntrada;
+	private LocalDate fechaAdopcion;
+	
+	// Constructor con validacion de datos
+	
+	public Mascota(String id, String nombre, Tipos tipo, Double peso, LocalDate fechaEntrada, LocalDate fechaAdopcion) {
+	
+		if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("El id no puede estar vacío");
+        }
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
+        }
+        if (tipo == null) {
+            throw new IllegalArgumentException("El tipo no puede ser null");
+        }
+        
+        if (peso == null || peso <= 0) {
+        		throw new IllegalArgumentException("El peso no puede estar vacio o ser menor o igual a 0");
+		}
+        
+        if (fechaEntrada == null || fechaEntrada.isAfter(LocalDate.now())) {
+        	throw new IllegalArgumentException("La Fecha de entrada no puede estar vacia");
+		}
+		
 		this.id = id;
-		this.refugio = refugio;
 		this.nombre = nombre;
 		this.tipo = tipo;
-		this.especie = especie;
-		this.raza = raza;
-		this.fechaNacimiento = fechaNacimiento;
-		this.disponibleAdopcion = disponibleAdopcion;
-		this.fechaAdopcion = fechaAdopcion;
+		this.peso = peso;
 		this.fechaEntrada = fechaEntrada;
-		this.estaEsterelizado = estaEsterelizado;
+		this.fechaAdopcion = fechaAdopcion;
 	}
 
 	public String getNombre() {
@@ -46,12 +57,12 @@ public class Mascota {
 		this.tipo = tipo;
 	}
 
-	public Boolean getDisponibleAdopcion() {
-		return disponibleAdopcion;
+	public Double getPeso() {
+		return peso;
 	}
 
-	public void setDisponibleAdopcion(Boolean disponibleAdopcion) {
-		this.disponibleAdopcion = disponibleAdopcion;
+	public void setPeso(Double peso) {
+		this.peso = peso;
 	}
 
 	public LocalDate getFechaAdopcion() {
@@ -62,42 +73,22 @@ public class Mascota {
 		this.fechaAdopcion = fechaAdopcion;
 	}
 
-	public LocalDate getFechaEntrada() {
-		return fechaEntrada;
-	}
-
-	public void setFechaEntrada(LocalDate fechaEntrada) {
-		this.fechaEntrada = fechaEntrada;
-	}
-
-	public Boolean getEstaEsterelizado() {
-		return estaEsterelizado;
-	}
-
-	public void setEstaEsterelizado(Boolean estaEsterelizado) {
-		this.estaEsterelizado = estaEsterelizado;
-	}
-
 	public String getId() {
 		return id;
 	}
 
-	public Refugio getRefugio() {
-		return refugio;
+	public LocalDate getFechaEntrada() {
+		return fechaEntrada;
 	}
 
-	public String getEspecie() {
-		return especie;
-	}
-
-	public String getRaza() {
-		return raza;
-	}
-
-	public LocalDate getFechaNacimiento() {
-		return fechaNacimiento;
+	@Override
+	public String toString() {
+		return "Mascota [id=" + id + ", nombre=" + nombre + ", tipo=" + tipo + ", peso=" + peso + ", fechaEntrada="
+				+ fechaEntrada + ", fechaAdopcion=" + fechaAdopcion + "]";
 	}
 	
 	
+		
 	
+
 }
