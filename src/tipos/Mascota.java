@@ -88,13 +88,13 @@ public class Mascota {
 		return fechaEntrada;
 	}
 	
-	// Valor calculado se deduce de la fecha de adopción
+	// Operacion con Valor calculado sale de la fecha de adopción
 	
 	public Boolean estaAdoptada() {
 	    return fechaAdopcion != null;
 	}
 	
-	// Adopta la mascota: no vale una fecha anterior al ingreso ni adoptarla dos veces
+	// Adoptar mascota: no vale una fecha anterior al ingreso ni adoptarla dos veces
 	
 	public void adoptar(LocalDate fecha) {
 	    if (fecha == null || fecha.isBefore(fechaEntrada)) {
