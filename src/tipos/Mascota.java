@@ -114,5 +114,4 @@ public class Mascota {
 				+ fechaEntrada + ", fechaAdopcion=" + fechaAdopcion + "]";
 	}
 
-	
 }
