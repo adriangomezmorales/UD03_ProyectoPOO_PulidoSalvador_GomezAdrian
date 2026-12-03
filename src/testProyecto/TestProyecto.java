@@ -75,8 +75,8 @@ public class TestProyecto {
 		System.out.println(" " + m);
 		}
 		
-		List<Mascota> peces = refugio.filtrarPorTipo(Tipos.PECES);
-		System.out.println("Categoria escogida: " + peces.size() + " No hay coincidencias. ");
+		List<Mascota> pez = refugio.filtrarPorTipo(Tipos.PEZ);
+		System.out.println("Categoria escogida: " + pez.size() + " No hay coincidencias. ");
 		System.out.println("Total mascotas: " + refugio.contarElementos());		
 		System.out.println();
 		
