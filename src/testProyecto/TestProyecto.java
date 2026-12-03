@@ -70,19 +70,20 @@ public class TestProyecto {
 		System.out.println("====== P5: Casos con coincidencias y sin coincidencias. ======");
 		
 		List<Mascota> anfibio = refugio.filtrarPorTipo(Tipos.ANFIBIO);
-		System.out.println("Categoria escogida: (" + anfibio.size() + ")");
+		System.out.println("Anfibios: (" + anfibio.size() + ")");
 		for (Mascota m : anfibio) {
 		System.out.println(" " + m);
 		}
 		
 		List<Mascota> pez = refugio.filtrarPorTipo(Tipos.PEZ);
-		System.out.println("Categoria escogida: " + pez.size() + " No hay coincidencias. ");
+		System.out.println("Peces: " + pez.size() + " (sin coincidencias) ");
 		System.out.println("Total mascotas: " + refugio.contarElementos());		
 		System.out.println();
 		
-		System.out.println("===== P6: Calculos Mayor valor, media y Operacion especifica. Repeticion contenedora vacia. ======\n");
-	
-	
+//		System.out.println("===== P6: Calculos Mayor valor, media y Operacion especifica. Repeticion contenedora vacia. ======\n");
+//		Mascota masAntigua =
+//		System.out.println("Mascota mas antigua: " + );
+//	
 	}
 	
 	
