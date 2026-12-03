@@ -2,6 +2,8 @@ package testProyecto;
 
 import java.time.LocalDate;
 
+import java.util.List;
+
 import tipos.Mascota;
 import tipos.Refugio;
 import tipos.Tipos;
@@ -13,7 +15,7 @@ public class TestProyecto {
 		
 		// P1: crear la contenedora y los objetos
 		
-		System.out.println("===== P1: Contenedora y Objetos ======");
+		System.out.println("===== P1: Contenedora y Objetos ======\n");
 		
 		// Hay tipos repetidos (dos MAMIFEROS y dos ANFIBIOS) para que las operaciones tengan sentido
 		
@@ -37,12 +39,51 @@ public class TestProyecto {
 		System.out.println("===== P2: Agregar Mascotas =====\n");
 
 		
-		refugio.agregar(m1);
-		refugio.agregar(m2);
-		refugio.agregar(m3);
-		refugio.agregar(m4);
-		refugio.agregar(m5);
-		refugio.agregar(m6);
+		System.out.println("Agregar m1: " + refugio.agregar(m1)); // true
+		System.out.println("Agregar m2: " + refugio.agregar(m2)); // true
+		System.out.println("Agregar m3: " + refugio.agregar(m3)); // true
+		System.out.println("Agregar m4: " + refugio.agregar(m4)); // true
+		System.out.println("Agregar m5: " + refugio.agregar(m5)); // true
+		System.out.println("Agregar m6: " + refugio.agregar(m6)); // true
+
+		Mascota repetida = new Mascota("M1", "Popi", Tipos.AVE, 1.0, LocalDate.of(2026, 1, 1));
 		
+		System.out.println("Agregar id repetido: " + refugio.agregar(repetida)); // false
+		System.out.println("Agregar null: " + refugio.agregar(null));            // false
+		System.out.println("Total de mascotas: " + refugio.contarElementos());   // 6
+		System.out.println();
+		
+		System.out.println("===== P3: Buscar Mascotas =====\n");
+		
+		Mascota encontrada = refugio.buscarPorId("M3");
+		System.out.println("Buscar M3: " + (encontrada != null ? encontrada : "no encontrado"));
+		Mascota noExiste = refugio.buscarPorId("M95");
+		System.out.println("Buscar M95: " + (noExiste != null ? noExiste : "no encontrado"));
+		System.out.println();
+		
+		System.out.println("===== P4: Eliminar, intentar eliminar el mismo y mostrar resultado =====\n");
+		System.out.println("Eliminar M4: " + refugio.eliminarPorId("M4"));
+		System.out.println("Eliminar otra vez: " + refugio.eliminarPorId("M4"));	
+		System.out.println("Quedan: " + refugio.contarElementos() + " mascotas.");
+		System.out.println();
+		
+		System.out.println("====== P5: Casos con coincidencias y sin coincidencias. ======");
+		
+		List<Mascota> anfibio = refugio.filtrarPorTipo(Tipos.ANFIBIO);
+		System.out.println("Categoria escogida: (" + anfibio.size() + ")");
+		for (Mascota m : anfibio) {
+		System.out.println(" " + m);
+		}
+		
+		List<Mascota> peces = refugio.filtrarPorTipo(Tipos.PECES);
+		System.out.println("Categoria escogida: " + peces.size() + " No hay coincidencias. ");
+		System.out.println("Total mascotas: " + refugio.contarElementos());		
+		System.out.println();
+		
+		System.out.println("===== P6: Calculos Mayor valor, media y Operacion especifica. Repeticion contenedora vacia. ======\n");
+	
+	
 	}
+	
+	
 }
