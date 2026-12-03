@@ -80,11 +80,45 @@ public class TestProyecto {
 		System.out.println("Total mascotas: " + refugio.contarElementos());		
 		System.out.println();
 		
-//		System.out.println("===== P6: Calculos Mayor valor, media y Operacion especifica. Repeticion contenedora vacia. ======\n");
-//		Mascota masAntigua =
-//		System.out.println("Mascota mas antigua: " + );
-//	
+		System.out.println("===== P6: Calculos Mayor valor, media y Operacion especifica. Repeticion contenedora vacia. ======\n");
+		Mascota masPesada = refugio.obtenerMascotaMasPesada();
+		System.out.println("Mascota mas pesada: " + (masPesada != null ? masPesada : "No hay mascotas"));
+		System.out.println("Peso medio: " + refugio.calcularPesoMedio());
+		System.out.println("Mascotas disponibles: " + refugio.contarMascotasDisponibles());
+		System.out.println();
+		
+		// Refugio vacio
+		
+		Refugio refugioVacio = new Refugio("Vacio");
+		Mascota masPesadaVacio = refugioVacio.obtenerMascotaMasPesada();
+		System.out.println("Mascota mas pesada: " + (masPesadaVacio != null ? masPesadaVacio : "No hay mascotas"));
+		System.out.println("Peso medio: " + refugioVacio.calcularPesoMedio());
+		System.out.println("Mascotas disponibles: " + refugioVacio.contarMascotasDisponibles());
+		System.out.println();
+		
+		System.out.println("====== P7: Adoptar y validaciones =====");
+		System.out.println("Pipo adoptada antes: " + m3.estaAdoptada());
+		m3.adoptar(LocalDate.of(2026,  10, 1));
+		System.out.println("Pipo adoptada despues: " + m3.estaAdoptada());
+		System.out.println("Disponibles ahora: " + refugio.contarMascotasDisponibles());
+		
+		try {
+			m1.adoptar(LocalDate.of(2025, 1, 1));
+			System.out.println("No se ha lanzado el error esperado");
+		} catch (IllegalArgumentException e) {
+			System.out.println("Error esperado: " + e.getMessage());
+		}
+			
+			try {
+				m3.adoptar(LocalDate.of(2026, 11, 1));
+				System.out.println("No se ha lanzado el error esperado.");
+			} catch (IllegalArgumentException e){
+				System.out.println("Error esperado: " + e.getMessage());
+				
+			}
+		}
+	
 	}
 	
 	
-}
+
