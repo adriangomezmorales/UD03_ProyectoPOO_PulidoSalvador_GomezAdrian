@@ -3,20 +3,15 @@ package tipos;
 import java.util.ArrayList;
 import java.util.List;
 
-
-
 public class Refugio {
 
 	private String nombre;
-	private List<Mascota> mascotas;
+	private final List<Mascota> mascotas;
 
 	public Refugio(String nombre) {
-		if (nombre == null || nombre.isBlank()) {
-			throw new IllegalArgumentException("El nombre no puede estar vacio");
-		}
+		validarNombre(nombre);
 		this.nombre = nombre;
-		this.mascotas = new ArrayList<>();  // La lista es privada y se crea vacia, solo cambia con agregar y eliminarPorId
-
+		this.mascotas = new ArrayList<>();
 	}
 
 	public String getNombre() {
@@ -24,114 +19,105 @@ public class Refugio {
 	}
 
 	public void setNombre(String nombre) {
-		if (nombre == null || nombre.isBlank()) {
-	        throw new IllegalArgumentException("El nombre no puede estar vacio");
-	    }
+		validarNombre(nombre);
 		this.nombre = nombre;
 	}
 
+	// Devuelve una copia de la lista 
 	public List<Mascota> getMascotas() {
-		return new ArrayList<>(mascotas); // Devuelve copia de la lista para que no se pueda modificar la lista interna 
+		return new ArrayList<>(mascotas);
 	}
 
-	// Agregar mascota
-	// No admite null ni ids repetidos,devuelve true si se ha añadido
-	
-	public Boolean agregar(Mascota mascota) {
+	// Agrega la mascota si no falta y su id no esta registrado
+	public boolean agregar(Mascota mascota) {
 		if (mascota == null || buscarPorId(mascota.getId()) != null) {
 			return false;
 		}
 		mascotas.add(mascota);
 		return true;
 	}
-	
-		
-	// Devuelve mascota encontrada o null si no existe
-	
-		public Mascota buscarPorId(String id) {
-			for (Mascota m : mascotas) {
-				if (m.getId().equals(id)) {
-					return m;
-				}
-			}
-			return null;
-		}
-	
-		// Devuelve true si la mascota existe y se ha eliminado, false si no estaba
-		
-		public Boolean eliminarPorId(String id) {
-			Mascota m = buscarPorId(id);
-			if (m == null) {
-				return false;
-			}
-			return mascotas.remove(m);
-		}
-		
-		//Devuelve el numero de mascotas
 
-		public Integer contarElementos() {
-			return mascotas.size();
-		}
-		
-		// Filtrar por tipo
-		
-		public List<Mascota> filtrarPorTipo(Tipos tipo) {
-			List<Mascota> res = new ArrayList<>();
-			for (Mascota m : mascotas) {
-				if (m.getTipo() == tipo) {
-					res.add(m);
-
-				}
-
+	// Busca una mascota por id y devuelve null si no existe
+	public Mascota buscarPorId(String id) {
+		for (Mascota mascota : mascotas) {
+			if (mascota.getId().equals(id)) {
+				return mascota;
 			}
-			return res;
 		}
-		
-		//Obtener mascota mas pesada
-		
-		public Mascota obtenerMascotaMasPesada() {
-			Mascota masPesada = null;
-			for (Mascota m : mascotas) {
-				if (masPesada == null || m.getPeso().compareTo(masPesada.getPeso()) > 0) {
-					masPesada = m;
-				}
+		return null;
+	}
+
+	// Elimina la mascota con ese id y devuelve si se encontro 
+	public boolean eliminarPorId(String id) {
+		Mascota mascota = buscarPorId(id);
+		if (mascota == null) {
+			return false;
+		}
+		return mascotas.remove(mascota);
+	}
+
+	public int contarElementos() {
+		return mascotas.size();
+	}
+
+	// Devuelve una lista nueva con las mascotas del tipo indicado.
+	public List<Mascota> filtrarPorTipo(Tipos tipo) {
+		List<Mascota> resultado = new ArrayList<>();
+		for (Mascota mascota : mascotas) {
+			if (mascota.getTipo() == tipo) {
+				resultado.add(mascota);
 			}
-			return masPesada;
 		}
-		
-		// calcular media de peso, si no hay mascotas devuelve 0.0 para no dividir por 0
-		
-		public Double calcularPesoMedio() {
-		    if (mascotas.isEmpty()) {
-		        return 0.0;
-		    }
-		    Double suma = 0.0;
-		    for (Mascota m : mascotas) {
-		        suma += m.getPeso();
-		    }
-		    return suma / mascotas.size();
+		return resultado;
+	}
+
+	// Devuelve la mascota de mayor peso o ningun resultado si el refugio esta vacio.
+	public Mascota obtenerMascotaMasPesada() {
+		Mascota masPesada = null;
+		for (Mascota mascota : mascotas) {
+			if (masPesada == null || mascota.getPeso() > masPesada.getPeso()) {
+				masPesada = mascota;
+			}
 		}
-		
-		// Contar mascotas disponibles
-		
-		public Integer contarMascotasDisponibles() {
-		    Integer contador = 0;
-		    for (Mascota m : mascotas) {
-		        if (!m.estaAdoptada()) {
-		            contador++;
-		        }
-		    }
-		    return contador;
+		return masPesada;
+	}
+
+	// Calcula el peso medio; devuelve 0.0 si no hay mascotas.
+	public double calcularPesoMedio() {
+		if (mascotas.isEmpty()) {
+			return 0.0;
 		}
 
-		@Override
-		public String toString() {
-	        StringBuilder texto = new StringBuilder(nombre);
-	        for (Mascota m : mascotas) {
-	            texto.append("\n").append(m);
-	        }
-	        return texto.toString();
-	    }
-		
-		
+		double sumaPesos = 0.0;
+		for (Mascota mascota : mascotas) {
+			sumaPesos += mascota.getPeso();
+		}
+		return sumaPesos / mascotas.size();
+	}
+
+	// Cuenta las mascotas que todavia no han sido adoptadas.
+	public int contarMascotasDisponibles() {
+		int disponibles = 0;
+		for (Mascota mascota : mascotas) {
+			if (!mascota.estaAdoptada()) {
+				disponibles++;
+			}
+		}
+		return disponibles;
+	}
+
+	private void validarNombre(String nombre) {
+		if (nombre == null || nombre.isBlank()) {
+			throw new IllegalArgumentException("El nombre del refugio es obligatorio.");
+		}
+	}
+
+	@Override
+	public String toString() {
+		StringBuilder texto = new StringBuilder("Refugio: ").append(nombre);
+		for (Mascota mascota : mascotas) {
+			texto.append("\n").append(mascota);
+		}
+		return texto.toString();
+	}
 }

@@ -1,5 +1,9 @@
 package tipos;
 
 public enum Tipos {
-	MAMIFERO,AVE,REPTIL,ANFIBIO,PEZ
+	MAMIFERO,
+	AVE,
+	REPTIL,
+	ANFIBIO,
+	PEZ
 }

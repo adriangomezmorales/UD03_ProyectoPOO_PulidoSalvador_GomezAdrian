@@ -4,36 +4,28 @@ import java.time.LocalDate;
 
 public class Mascota {
 
-	private final String id; // El Id con final, se asigna en el constructor y va sin setter
+	private final String id;
 	private String nombre;
-	private Tipos tipo; // Clase enum
-	private Double peso; // Dato numerico para hacer las operaciones
+	private Tipos tipo;
+	private double peso;
 	private final LocalDate fechaEntrada;
 	private LocalDate fechaAdopcion;
 
-	// Constructor con validacion de datos
-
-	public Mascota(String id, String nombre, Tipos tipo, Double peso, LocalDate fechaEntrada) {
-
+	public Mascota(String id, String nombre, Tipos tipo, double peso, LocalDate fechaEntrada) {
 		if (id == null || id.isBlank()) {
-			throw new IllegalArgumentException("El id no puede estar vacio");
+			throw new IllegalArgumentException("El id no puede estar vacio.");
 		}
 		if (nombre == null || nombre.isBlank()) {
-			throw new IllegalArgumentException("El nombre no puede estar vacio");
+			throw new IllegalArgumentException("El nombre no puede estar vacio.");
 		}
 		if (tipo == null) {
-			throw new IllegalArgumentException("El tipo no puede estar vacio");
+			throw new IllegalArgumentException("El tipo no puede faltar.");
 		}
-
-		if (peso == null || peso <= 0) {
-			throw new IllegalArgumentException("El peso no puede estar vacio o ser menor o igual a 0");
-		}
-
+		validarPeso(peso);
 		if (fechaEntrada == null || fechaEntrada.isAfter(LocalDate.now())) {
-			throw new IllegalArgumentException("La Fecha de entrada no puede estar vacia ni anterior a entrada");
+			throw new IllegalArgumentException("La fecha de entrada es obligatoria y no puede ser futura.");
 		}
-		
-		
+
 		this.id = id;
 		this.nombre = nombre;
 		this.tipo = tipo;
@@ -42,14 +34,18 @@ public class Mascota {
 		this.fechaAdopcion = null;
 	}
 
+	public String getId() {
+		return id;
+	}
+
 	public String getNombre() {
 		return nombre;
 	}
 
 	public void setNombre(String nombre) {
 		if (nombre == null || nombre.isBlank()) {
-	        throw new IllegalArgumentException("El nombre no puede estar vacio");
-	    }
+			throw new IllegalArgumentException("El nombre no puede estar vacio.");
+		}
 		this.nombre = nombre;
 	}
 
@@ -59,58 +55,55 @@ public class Mascota {
 
 	public void setTipo(Tipos tipo) {
 		if (tipo == null) {
-	        throw new IllegalArgumentException("El tipo no puede estar vacio");
-	    }
+			throw new IllegalArgumentException("El tipo no puede faltar.");
+		}
 		this.tipo = tipo;
 	}
 
-	public Double getPeso() {
+	public double getPeso() {
 		return peso;
 	}
 
-	public void setPeso(Double peso) {
-		if (peso == null || peso <= 0) {
-	        throw new IllegalArgumentException("El peso no puede estar vacio ni ser menor o igual que 0");
-	    }
+	public void setPeso(double peso) {
+		validarPeso(peso);
 		this.peso = peso;
+	}
+
+	public LocalDate getFechaEntrada() {
+		return fechaEntrada;
 	}
 
 	public LocalDate getFechaAdopcion() {
 		return fechaAdopcion;
 	}
 
-	public String getId() {
-		return id;
+	// Devuelve verdadero cuando ya se ha registrado la adopcion.
+	public boolean estaAdoptada() {
+		return fechaAdopcion != null;
 	}
 
-	public LocalDate getFechaEntrada() {
-		return fechaEntrada;
-	}
-	
-	// Operacion con Valor calculado sale de la fecha de adopción
-	
-	public Boolean estaAdoptada() {
-	    return fechaAdopcion != null;
-	}
-	
-	// Adoptar mascota: no vale una fecha anterior al ingreso ni adoptarla dos veces
-	
+	// Registra una adopcion una sola vez y con una fecha coherente.
 	public void adoptar(LocalDate fecha) {
-	    if (fecha == null || fecha.isBefore(fechaEntrada)) {
-	        throw new IllegalArgumentException("La fecha no puede ser null ni anterior a la adopcion");
-	    }
-	    if (fechaAdopcion != null) {
-	        throw new IllegalArgumentException("La mascota ya esta adoptada");
-	    }
-	    this.fechaAdopcion = fecha;
+		if (fecha == null || fecha.isBefore(fechaEntrada) || fecha.isAfter(LocalDate.now())) {
+			throw new IllegalArgumentException(
+					"La fecha de adopcion debe estar entre la entrada al refugio y la fecha actual.");
+		}
+		if (estaAdoptada()) {
+			throw new IllegalArgumentException("La mascota ya esta adoptada.");
+		}
+		fechaAdopcion = fecha;
 	}
-	
-	
+
+	private void validarPeso(double peso) {
+		if (!Double.isFinite(peso) || peso <= 0) {
+			throw new IllegalArgumentException("El peso debe ser un numero mayor que cero.");
+		}
+	}
 
 	@Override
 	public String toString() {
-		return "Mascota [id=" + id + ", nombre=" + nombre + ", tipo=" + tipo + ", peso=" + peso + ", fechaEntrada="
-				+ fechaEntrada + ", fechaAdopcion=" + fechaAdopcion + "]";
+		return "Mascota{id='" + id + "', nombre='" + nombre + "', tipo=" + tipo
+				+ ", peso=" + peso + " kg, entrada=" + fechaEntrada
+				+ ", adoptada=" + estaAdoptada() + "}";
 	}
-
 }
