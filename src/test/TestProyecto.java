@@ -1,8 +1,14 @@
 package test;
 
+/*
+ * He elegido el tema de las mascotas de un refugio. La clase Mascota guarda
+ * los datos de cada animal y su id no se puede cambiar. La clase Refugio tiene
+ * la lista de mascotas y permite gestionarlas. Una mascota se puede adoptar
+ * con el metodo adoptar, que comprueba que la fecha sea correcta.
+ */
+
 import java.time.LocalDate;
 import java.util.List;
-
 import tipos.Mascota;
 import tipos.Refugio;
 import tipos.Tipos;
